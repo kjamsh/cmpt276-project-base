@@ -11,8 +11,9 @@ def get_db():
         host = os.environ['DATABASE_HOST']
         username = os.environ['DATABASE_USER']
         password = os.environ['DATABASE_PASSWORD']
+        database = os.environ['DATABASE_DATABASE']
         
-        DATABASE_URL = f"postgresql+psycopg2://{username}:{password}@{host}:5432/"
+        DATABASE_URL = f"postgresql+psycopg2://{username}:{password}@{host}:5432/{database}"
         
         engine = create_engine(DATABASE_URL)
 
